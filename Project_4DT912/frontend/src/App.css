@@ -1,861 +1,279 @@
 
-/* =========================================================
-   Spotify Music Galaxy — Application styles
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   Global theme and reset
-   --------------------------------------------------------- */
-
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #e5edf8;
-  background: #0b1120;
-
+  color: #e8effa;
+  background: #090f1d;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 
-  --bg-primary: #0b1120;
-  --bg-secondary: #121c2d;
-  --bg-tertiary: #19263a;
-  --bg-hover: #22334b;
-
-  --border-primary: #26364b;
-  --border-secondary: #35465f;
-
-  --text-primary: #e5edf8;
-  --text-secondary: #98a9c2;
-  --text-muted: #71839d;
-
-  --accent-primary: #43c9b5;
-  --accent-secondary: #679ee5;
-
-  --error: #f28b92;
-
-  --header-height: 72px;
-  --sidebar-width: 310px;
-  --details-width: 330px;
+  --bg-primary: #080f20;
+  --bg-secondary: #101b30;
+  --bg-tertiary: #192b47;
+  --bg-hover: #213b5a;
+  --border-primary: #344968;
+  --border-secondary: #4c6287;
+  --text-primary: #e8effa;
+  --text-secondary: #a9b8cf;
+  --text-muted: #8296b3;
+  --accent-primary: #b69aff;
+  --accent-secondary: #34f3d0;
+  --error: #ff9aa6;
+  --header-height: 70px;
+  --sidebar-width: 286px;
+  --details-width: 310px;
 }
 
-* {
-  box-sizing: border-box;
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; width: 100%; min-width: 320px; min-height: 100%; }
+body { display: block; background: var(--bg-primary); color: var(--text-primary); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+
+
+.app-shell { width: 100%; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-primary); }
+.app-header { height: var(--header-height); min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 25px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-primary); }
+.app-brand { display: flex; align-items: center; gap: 12px; }
+.brand-symbol { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #c6b9ff; background: #292343; font-size: 25px; }
+.app-brand h1 { margin: 0; font-size: 18px; font-weight: 750; letter-spacing: -.35px; }
+.app-brand p { margin: 3px 0 0; color: var(--text-secondary); font-size: 12px; }
+.header-stats { display: flex; align-items: center; gap: 20px; color: var(--text-secondary); font-size: 12px; }
+.header-projection { padding: 6px 11px; border-radius: 8px; color: #ab9aff; background: #2d264d; font-weight: 650; }
+
+.app-workspace { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--details-width); flex: 1; min-height: 0; overflow: hidden; }
+.explorer-sidebar, .details-sidebar { min-height: 0; overflow: auto; padding: 24px 18px; background: var(--bg-secondary); scrollbar-width: thin; scrollbar-color: #455a78 transparent; }
+.explorer-sidebar { border-right: 1px solid var(--border-primary); }
+.details-sidebar { border-left: 1px solid var(--border-primary); }
+.sidebar-heading { margin-bottom: 26px; }
+.sidebar-heading h2 { margin: 0 0 7px; font-size: 16px; font-weight: 720; }
+.sidebar-heading p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.sidebar-section { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border-primary); }
+.sidebar-section:last-child { border-bottom: none; }
+.sidebar-section h3 { margin: 0 0 12px; font-size: 12px; font-weight: 750; letter-spacing: .02em; text-transform: uppercase; color: #b1c1d6; }
+.muted-text { margin: 9px 0; color: var(--text-muted); font-size: 12px; line-height: 1.55; }
+
+.search-input, .control-select { display: block; width: 100%; height: 42px; padding: 0 12px; color: var(--text-primary); background: #0d1729; border: 1px solid var(--border-secondary); border-radius: 9px; font-size: 13px; }
+.search-input::placeholder { color: #8194ae; }
+.search-input:focus, .control-select:focus { border-color: #ab9aff; outline: 2px solid #b3a0ff30; }
+.search-results { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.track-result { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 11px 12px; background: transparent; color: var(--text-primary); border: 1px solid transparent; border-radius: 9px; text-align: left; }
+.track-result:hover { background: var(--bg-hover); border-color: var(--border-primary); }
+.track-result-title, .track-result-artist { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-result-title { font-size: 13px; font-weight: 650; }
+.track-result-artist { font-size: 11px; color: var(--text-secondary); }
+.control-label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 12px; }
+.feature-placeholder { padding: 17px 12px; border: 1px dashed #465b77; border-radius: 10px; color: var(--text-muted); background: #162439; text-align: center; font-size: 12px; line-height: 1.5; }
+
+.galaxy-workspace { min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; padding: 17px; background: var(--bg-primary); }
+.galaxy-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-shrink: 0; margin: 0 0 13px; }
+.galaxy-toolbar h2 { margin: 0 0 4px; font-size: 15px; font-weight: 720; }
+.galaxy-toolbar p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.galaxy-status { flex-shrink: 0; padding: 7px 10px; border: 1px solid var(--border-primary); border-radius: 8px; background: #17243a; color: var(--text-secondary); font-size: 11px; }
+.galaxy-container { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+
+/* Plotly panel: controls and legend are HTML outside the rendering canvas. */
+.galaxy-plot-card { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: hidden; border: 1px solid var(--border-primary); border-radius: 14px; background: #0a1326; box-shadow: 0 10px 34px rgb(0 0 0 / 24%); }
+.galaxy-plot-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 13px 16px; border-bottom: 1px solid var(--border-primary); }
+.galaxy-plot-heading { display: flex; flex-direction: column; gap: 4px; }
+.galaxy-plot-heading strong { color: #e8effa; font-size: 13px; font-weight: 750; }
+.galaxy-plot-heading span { color: var(--text-muted); font-size: 11px; }
+.galaxy-plot-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.galaxy-follow-toggle { display: flex; align-items: center; gap: 6px; margin-right: 3px; color: var(--text-secondary); font-size: 11px; white-space: nowrap; cursor: pointer; }
+.galaxy-follow-toggle input { accent-color: var(--accent-primary); }
+.galaxy-control-group { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border-primary); background: #19263a; border-radius: 9px; }
+.galaxy-control { min-width: 31px; min-height: 30px; padding: 5px 9px; color: #a9bad1; background: transparent; border: none; border-radius: 6px; font-size: 11px; font-weight: 650; }
+.galaxy-control:hover:not(:disabled) { background: #2a3c56; color: #e8effa; }
+.galaxy-control--active, .galaxy-control--active:hover:not(:disabled) { background: #342e59; color: #ddd2ff; }
+.galaxy-plot-surface { flex: 1; min-height: 0; min-width: 0; position: relative; background: #050b18; }
+.galaxy-plot-message { display: grid; place-items: center; height: 100%; padding: 25px; color: var(--text-muted); font-size: 13px; }
+.galaxy-plot-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 11px 16px; border-top: 1px solid var(--border-primary); color: var(--text-muted); font-size: 11px; }
+.galaxy-plot-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+.galaxy-plot-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.galaxy-legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.galaxy-legend-dot--base { background: #758bff; }
+.galaxy-legend-dot--selected { background: #b69aff; }
+.galaxy-legend-dot--neighbors { background: #34f3d0; }
+.galaxy-legend-dot--discovery { background: #ffba52; }
+.galaxy-plot-hint { white-space: nowrap; }
+
+/* Track details and results */
+.details-empty { padding: 24px 15px; border: 1px dashed var(--border-secondary); border-radius: 10px; background: var(--bg-tertiary); color: var(--text-secondary); text-align: center; font-size: 12px; line-height: 1.65; }
+.section-heading-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.section-heading-row h3 { margin: 0; }
+.text-button { padding: 4px 6px; color: var(--accent-primary); background: none; border: none; font-size: 12px; font-weight: 650; }
+.text-button:hover { text-decoration: underline; }
+.selected-track { padding: 15px; border: 1px solid #3a3b63; border-radius: 11px; background: #1b233b; }
+.selected-track h4 { margin: 0 0 5px; font-size: 15px; overflow-wrap: anywhere; }
+.selected-track p { margin: 0; font-size: 12px; color: var(--text-secondary); }
+.genre-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+.genre-tag { padding: 5px 8px; border-radius: 6px; background: #2f294d; color: #ccbdff; font-size: 11px; font-weight: 600; }
+.audio-feature-list { display: flex; flex-direction: column; }
+.audio-feature-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 3px; border-bottom: 1px solid #293a52; }
+.audio-feature-row:last-child { border-bottom: none; }
+.audio-feature-row span { font-size: 12px; color: var(--text-secondary); }
+.audio-feature-row strong { font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.neighbor-list { display: flex; flex-direction: column; gap: 5px; }
+.neighbor-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--text-primary); text-align: left; }
+.neighbor-item:hover { background: var(--bg-hover); border-color: var(--border-primary); }
+.neighbor-rank { display: grid; place-items: center; flex: 0 0 26px; height: 26px; border-radius: 7px; color: #76e5d4; background: #1b3a40; font-size: 11px; font-weight: 750; }
+.neighbor-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.neighbor-info strong, .neighbor-info small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.neighbor-info strong { font-size: 12px; }
+.neighbor-info small { color: var(--text-secondary); font-size: 11px; }
+.neighbor-distance { flex-shrink: 0; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.region-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 13px; margin-top: 10px; background: #19343f; border: 1px solid #32635e; border-radius: 9px; font-size: 12px; }
+.region-summary strong { color: #81e6d7; }
+.region-summary span { flex: 1; color: var(--text-secondary); }
+.region-summary button { border: 1px solid #3e746d; border-radius: 6px; background: #111b2c; color: #81e6d7; padding: 6px 9px; }
+.error-text { color: var(--error); font-size: 12px; }
+.error-banner { margin-bottom: 10px; padding: 11px 13px; color: #ffacb5; background: #3a202e; border: 1px solid #734052; border-radius: 9px; font-size: 12px; }
+
+@media (max-width: 1440px) {
+  :root { --sidebar-width: 252px; --details-width: 278px; }
+  .explorer-sidebar, .details-sidebar { padding: 20px 14px; }
+  .galaxy-workspace { padding: 12px; }
 }
 
-html,
-body,
-#root {
-  width: 100%;
-  min-width: 320px;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
+@media (max-width: 1100px) {
+  .app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+  .app-workspace { grid-template-columns: 250px minmax(0,1fr); grid-template-areas: "explorer galaxy" "details details"; overflow: visible; }
+  .explorer-sidebar { grid-area: explorer; }
+  .galaxy-workspace { grid-area: galaxy; min-height: 590px; }
+  .details-sidebar { grid-area: details; border-left: none; border-top: 1px solid var(--border-primary); }
 }
 
-body {
-  display: block;
-  background: var(--bg-primary);
+@media (max-width: 720px) {
+  .app-header { padding: 0 14px; }
+  .header-stats > span:not(.header-projection) { display: none; }
+  .app-workspace { display: flex; flex-direction: column; }
+  .explorer-sidebar, .details-sidebar { overflow: visible; }
+  .galaxy-workspace { height: 68vh; min-height: 475px; }
+  .galaxy-toolbar { align-items: flex-start; flex-direction: column; }
+  .galaxy-plot-header { align-items: flex-start; }
+  .galaxy-plot-hint { white-space: normal; }
 }
 
-button,
-input,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-/* ---------------------------------------------------------
-   Main application layout
-   --------------------------------------------------------- */
+ /* =========================================================
+   Fullscreen / high-resolution sizing fixes
+   =========================================================
+   Keep the same three-panel structure, but allow the middle
+   grid cell and Plotly card to shrink to the real viewport.
+*/
 
 .app-shell {
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-
-  display: flex;
-  flex-direction: column;
-
-  overflow: hidden;
-
-  background: var(--bg-primary);
-  color: var(--text-primary);
-}
-
-.app-header {
-  height: var(--header-height);
-  min-height: var(--header-height);
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 0 26px;
-
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-primary);
+  min-height: 0;
 }
 
 .app-workspace {
-  display: grid;
-
-  grid-template-columns:
-    var(--sidebar-width)
-    minmax(0, 1fr)
-    var(--details-width);
-
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
 }
-
-/* ---------------------------------------------------------
-   Application header
-   --------------------------------------------------------- */
-
-.app-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.brand-symbol {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-
-  border-radius: 12px;
-
-  background: #193c46;
-  color: var(--accent-primary);
-
-  font-size: 26px;
-}
-
-.app-brand h1 {
-  margin: 0;
-
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
-}
-
-.app-brand p {
-  margin: 3px 0 0;
-
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.header-stats {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.header-projection {
-  padding: 7px 12px;
-
-  border: 1px solid #2d625c;
-  border-radius: 20px;
-
-  background: #15332f;
-  color: #76e4d1;
-
-  font-weight: 600;
-}
-
-/* ---------------------------------------------------------
-   Sidebars
-   --------------------------------------------------------- */
 
 .explorer-sidebar,
-.details-sidebar {
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-
-  padding: 22px 18px;
-
-  background: var(--bg-secondary);
-}
-
-.explorer-sidebar {
-  border-right: 1px solid var(--border-primary);
-}
-
-.details-sidebar {
-  border-left: 1px solid var(--border-primary);
-}
-
-.sidebar-heading {
-  margin-bottom: 26px;
-}
-
-.sidebar-heading h2 {
-  margin: 0 0 8px;
-
-  font-size: 17px;
-  font-weight: 650;
-}
-
-.sidebar-heading p {
-  margin: 0;
-
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.sidebar-section {
-  margin-bottom: 26px;
-  padding-bottom: 24px;
-
-  border-bottom: 1px solid var(--border-primary);
-}
-
-.sidebar-section:last-child {
-  border-bottom: 0;
-}
-
-.sidebar-section h3 {
-  margin: 0 0 14px;
-
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--text-primary);
-}
-
-.muted-text {
-  margin: 10px 0;
-
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-/* ---------------------------------------------------------
-   Song search
-   --------------------------------------------------------- */
-
-.search-input {
-  width: 100%;
-  height: 40px;
-
-  padding: 0 12px;
-
-  border: 1px solid var(--border-secondary);
-  border-radius: 8px;
-
-  background: var(--bg-primary);
-  color: var(--text-primary);
-
-  font-size: 13px;
-
-  outline: none;
-  transition: border-color 0.15s ease;
-}
-
-.search-input::placeholder {
-  color: var(--text-muted);
-}
-
-.search-input:focus {
-  border-color: var(--accent-primary);
-}
-
-.search-results {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-
-  margin-top: 12px;
-}
-
-.track-result {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  width: 100%;
-  padding: 10px 12px;
-
-  border: 1px solid transparent;
-  border-radius: 8px;
-
-  background: transparent;
-  color: var(--text-primary);
-
-  text-align: left;
-
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.track-result:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-primary);
-}
-
-.track-result-title {
-  max-width: 100%;
-
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.track-result-artist {
-  max-width: 100%;
-  margin-top: 4px;
-
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  color: var(--text-secondary);
-  font-size: 11px;
-}
-
-/* ---------------------------------------------------------
-   Controls
-   --------------------------------------------------------- */
-
-.control-label {
-  display: block;
-
-  margin-bottom: 8px;
-
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.control-select {
-  width: 100%;
-  height: 40px;
-
-  padding: 0 12px;
-
-  border: 1px solid var(--border-secondary);
-  border-radius: 8px;
-
-  background: var(--bg-primary);
-  color: var(--text-primary);
-
-  font-size: 13px;
-}
-
-.control-select:focus {
-  border-color: var(--accent-primary);
-}
-
-.feature-placeholder {
-  padding: 18px 12px;
-
-  border: 1px dashed var(--border-secondary);
-  border-radius: 9px;
-
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-/* ---------------------------------------------------------
-   Central Galaxy workspace
-   --------------------------------------------------------- */
-
+.details-sidebar,
 .galaxy-workspace {
-  display: flex;
-  flex-direction: column;
-
   min-width: 0;
   min-height: 0;
+}
 
-  padding: 18px;
-
-  overflow: hidden;
-  background: var(--bg-primary);
+.galaxy-workspace {
+  flex: 1 1 auto;
 }
 
 .galaxy-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-
-  flex-shrink: 0;
-  margin-bottom: 14px;
+  min-width: 0;
 }
 
-.galaxy-toolbar h2 {
-  margin: 0 0 5px;
-
-  font-size: 16px;
-  font-weight: 650;
-}
-
-.galaxy-toolbar p {
-  margin: 0;
-
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.galaxy-status {
-  flex-shrink: 0;
-
-  padding: 7px 11px;
-
-  border: 1px solid var(--border-primary);
-  border-radius: 20px;
-
-  background: var(--bg-secondary);
-  color: var(--text-secondary);
-
-  font-size: 11px;
-  white-space: nowrap;
+.galaxy-toolbar > div:first-child {
+  min-width: 0;
 }
 
 .galaxy-container {
-  flex: 1;
-
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
-  min-width: 0;
-
   overflow: hidden;
-
-  border: 1px solid var(--border-primary);
-  border-radius: 12px;
-
-  background: #080e1a;
 }
 
-/* ---------------------------------------------------------
-   Region selection
-   --------------------------------------------------------- */
-
-.region-summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  flex-shrink: 0;
-
-  margin-top: 12px;
-  padding: 12px 14px;
-
-  border: 1px solid #2d625c;
-  border-radius: 8px;
-
-  background: #12332f;
-
-  font-size: 12px;
-}
-
-.region-summary strong {
-  color: #79e6d3;
-  white-space: nowrap;
-}
-
-.region-summary span {
-  flex: 1;
-  color: var(--text-secondary);
-}
-
-.region-summary button {
-  padding: 6px 10px;
-
-  border: 1px solid #376961;
-  border-radius: 6px;
-
-  background: transparent;
-  color: #79e6d3;
-
-  font-size: 11px;
-}
-
-.region-summary button:hover {
-  background: #1b4841;
-}
-
-/* ---------------------------------------------------------
-   Track details
-   --------------------------------------------------------- */
-
-.details-empty {
-  padding: 28px 16px;
-
-  border: 1px dashed var(--border-secondary);
-  border-radius: 9px;
-
-  color: var(--text-secondary);
-
-  font-size: 13px;
-  line-height: 1.7;
-  text-align: center;
-}
-
-.section-heading-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-bottom: 14px;
-}
-
-.section-heading-row h3 {
-  margin: 0;
-}
-
-.text-button {
-  padding: 3px 6px;
-
-  border: 0;
-  background: transparent;
-
-  color: var(--accent-primary);
-  font-size: 12px;
-}
-
-.text-button:hover {
-  text-decoration: underline;
-}
-
-.selected-track {
-  padding: 16px;
-
-  border: 1px solid var(--border-primary);
-  border-radius: 10px;
-
-  background: var(--bg-tertiary);
-}
-
-.selected-track h4 {
-  margin: 0 0 5px;
-
-  font-size: 15px;
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-
-.selected-track p {
-  margin: 0;
-
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.genre-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-
-  margin-top: 14px;
-}
-
-.genre-tag {
-  padding: 5px 8px;
-
-  border: 1px solid #36505b;
-  border-radius: 6px;
-
-  background: #1b353b;
-  color: #8adccf;
-
-  font-size: 11px;
-}
-
-/* ---------------------------------------------------------
-   Audio feature list
-   --------------------------------------------------------- */
-
-.audio-feature-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.audio-feature-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  padding: 9px 4px;
-
-  border-bottom: 1px solid #202e41;
-}
-
-.audio-feature-row:last-child {
-  border-bottom: 0;
-}
-
-.audio-feature-row span {
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.audio-feature-row strong {
-  color: var(--text-primary);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------------------------------------------------------
-   Nearest neighbor list
-   --------------------------------------------------------- */
-
-.neighbor-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.neighbor-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
+.galaxy-plot-card {
+  flex: 1 1 auto;
   width: 100%;
-  padding: 10px;
-
-  border: 1px solid transparent;
-  border-radius: 8px;
-
-  background: transparent;
-  color: var(--text-primary);
-
-  text-align: left;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
 }
 
-.neighbor-item:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-primary);
-}
-
-.neighbor-rank {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  width: 25px;
-  height: 25px;
-
-  border-radius: 7px;
-
-  background: #1c4140;
-  color: #86e0d3;
-
-  font-size: 11px;
-  font-weight: 650;
-}
-
-.neighbor-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  flex: 1;
+.galaxy-plot-header,
+.galaxy-plot-footer {
+  flex: 0 0 auto;
   min-width: 0;
 }
 
-.neighbor-info strong,
-.neighbor-info small {
+.galaxy-plot-heading {
+  min-width: 0;
+}
+
+.galaxy-plot-controls {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.galaxy-plot-surface {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
-.neighbor-info strong {
-  font-size: 12px;
-  font-weight: 600;
+/* The direct plot child must be allowed to size within the
+   remaining area, not determine the width of the grid cell. */
+.galaxy-plot-surface > .js-plotly-plot {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
 }
 
-.neighbor-info small {
-  color: var(--text-secondary);
-  font-size: 11px;
+/* A shallower viewport should compress the chrome rather
+   than pushing the plot out of the available height. */
+@media (min-width: 1101px) and (max-height: 780px) {
+  :root { --header-height: 60px; }
+  .galaxy-workspace { padding: 10px; }
+  .galaxy-toolbar { margin-bottom: 8px; }
+  .galaxy-plot-header { padding: 8px 12px; }
+  .galaxy-plot-footer { padding: 7px 12px; }
+  .galaxy-plot-controls { gap: 5px; }
+  .galaxy-control { min-height: 26px; }
 }
 
-.neighbor-distance {
-  flex-shrink: 0;
-
-  color: var(--text-muted);
-
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------------------------------------------------------
-   Error messages
-   --------------------------------------------------------- */
-
-.error-text {
-  color: var(--error);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.error-banner {
-  margin-bottom: 12px;
-  padding: 12px 14px;
-
-  border: 1px solid #85424b;
-  border-radius: 8px;
-
-  background: #351d27;
-  color: #ffb1b7;
-
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-/* ---------------------------------------------------------
-   Scrollbar styling
-   --------------------------------------------------------- */
-
-.explorer-sidebar,
-.details-sidebar {
-  scrollbar-width: thin;
-  scrollbar-color: #35465f transparent;
-}
-
-.explorer-sidebar::-webkit-scrollbar,
-.details-sidebar::-webkit-scrollbar {
-  width: 7px;
-}
-
-.explorer-sidebar::-webkit-scrollbar-thumb,
-.details-sidebar::-webkit-scrollbar-thumb {
-  background: #35465f;
-  border-radius: 10px;
-}
-
-/* ---------------------------------------------------------
-   Responsive layouts
-   --------------------------------------------------------- */
-
-/* Smaller desktop screens */
-
-@media (max-width: 1350px) {
-  :root {
-    --sidebar-width: 270px;
-    --details-width: 290px;
-  }
-
-  .explorer-sidebar,
-  .details-sidebar {
-    padding: 18px 14px;
-  }
-
-  .galaxy-workspace {
-    padding: 12px;
-  }
-}
-
-/* Tablets and narrow windows */
-
-@media (max-width: 1050px) {
-  .app-shell {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
-  }
-
+/* When the small-screen layout stacks panels, restore their
+   natural height; the center plot still gets a usable area. */
+@media (max-width: 1100px) {
   .app-workspace {
-    grid-template-columns: 270px minmax(0, 1fr);
-    grid-template-areas:
-      "explorer galaxy"
-      "details details";
-
-    overflow: visible;
+    grid-template-rows: auto auto;
   }
-
-  .explorer-sidebar {
-    grid-area: explorer;
-  }
-
   .galaxy-workspace {
-    grid-area: galaxy;
-    min-height: 580px;
+    min-height: 590px;
   }
-
-  .details-sidebar {
-    grid-area: details;
-
-    border-left: 0;
-    border-top: 1px solid var(--border-primary);
+  .galaxy-container {
+    min-height: 440px;
+  }
+  .galaxy-plot-card {
+    max-height: none;
   }
 }
 
-/* Mobile screens */
-
-@media (max-width: 700px) {
-  .app-header {
-    padding: 0 16px;
-  }
-
-  .header-stats {
-    gap: 8px;
-  }
-
-  .header-stats > span:not(.header-projection) {
-    display: none;
-  }
-
-  .app-workspace {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .explorer-sidebar,
-  .details-sidebar {
-    overflow: visible;
-    border-left: 0;
-    border-right: 0;
-  }
-
+@media (max-width: 720px) {
   .galaxy-workspace {
-    height: 65vh;
-    min-height: 450px;
+    min-height: 475px;
   }
-
-  .galaxy-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .region-summary {
-    flex-wrap: wrap;
+  .galaxy-container {
+    min-height: 340px;
   }
 }
-
