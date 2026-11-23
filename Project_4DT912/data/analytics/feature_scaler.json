@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-11-23T15:45:07.164663+00:00",
+  "method": "StandardScaler (z-score: (value - mean) / scale)",
+  "feature_order": [
+    "danceability",
+    "energy",
+    "loudness",
+    "speechiness",
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "valence",
+    "tempo",
+    "duration_ms"
+  ],
+  "mean": {
+    "danceability": 0.5621663550256295,
+    "energy": 0.6344584717695565,
+    "loudness": -8.49899375975039,
+    "speechiness": 0.08744233340762202,
+    "acousticness": 0.32828496982828176,
+    "instrumentalness": 0.17341537119300202,
+    "liveness": 0.21697110441274794,
+    "valence": 0.4694744376086472,
+    "tempo": 122.05813423222645,
+    "duration_ms": 229144.36557833743
+  },
+  "scale": {
+    "danceability": 0.17669104025985388,
+    "energy": 0.25660494883336304,
+    "loudness": 5.221488540806653,
+    "speechiness": 0.11327704909334858,
+    "acousticness": 0.3383186783554992,
+    "instrumentalness": 0.32384748106960265,
+    "liveness": 0.1948837999383687,
+    "valence": 0.262862075083939,
+    "tempo": 30.117482710196153,
+    "duration_ms": 112945.15104021286
+  },
+  "n_tracks": 89740,
+  "source": "data/processed/tracks.parquet"
+}
