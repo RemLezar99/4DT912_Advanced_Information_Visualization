@@ -15,6 +15,7 @@ __pycache__/
 # Data
 data/*.csv
 data/*.parquet
+data/analytics/
 
 # VS Code
 .vscode/
